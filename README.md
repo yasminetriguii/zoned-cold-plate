@@ -42,7 +42,22 @@ The [assembly drawing](26_assembly_drawing_bom.jpg) has the standard views, over
 
 ## Methodology
 
-A finite-difference plate model written as a SOLIDWORKS VBA macro searched channel widths, fins, depth and base thickness. The two best designs were modelled parametrically and solved in Flow Simulation with about 0.8 million cells each. The mounting load was then checked in SOLIDWORKS Simulation. The [technical report](report/zoned_cold_plate_report.pdf) has the equations, assumptions, sources and limits, and the [development log](DEVELOPMENT_LOG.md) records design iterations, model corrections and rejected alternatives.
+A finite-difference plate model written as a SOLIDWORKS VBA macro searched channel widths, fins, depth and base thickness. The two best designs were modelled parametrically and solved in Flow Simulation with about 0.8 million cells each. The mounting load was then checked in SOLIDWORKS Simulation. The [technical report](report/cold_plate_technical_report.pdf) has the equations, assumptions, sources and limits, and the [development log](DEVELOPMENT_LOG.md) records design iterations, model corrections and rejected alternatives.
+
+## CAD files
+
+The [cad](cad) folder holds the native SOLIDWORKS 2025 files. Download the whole folder and open `cp_assembly.SLDASM` with every part in the same place, so the assembly can find them.
+
+| File | Contents |
+|---|---|
+| `cp_assembly.SLDASM` | Full assembly with exploded view |
+| `cp_assembly.SLDDRW` | Assembly drawing with parts list |
+| `cp_base.SLDPRT`, `cp_base_uniform.SLDPRT` | Zoned and uniform finned bases |
+| `cp_cover.SLDPRT` | Cover with ports and mounting flange |
+| `fea_flange.SLDPRT` | Simplified body and study set-up for the flange stress check |
+| `build_cold_plate.swp` | VBA macro that builds the parts and assembly |
+
+To switch the base from zoned to uniform channels, set `t2` to 0.2 and `N2` to 24 in the equation manager and rebuild. The volume should change from 14,331.1 mm³ to 12,689.5 mm³. The macro covers the geometry only; the plate-model code and the Flow Simulation projects are not included.
 
 ## Main parameters
 
