@@ -1,0 +1,8 @@
+quantity,unit,plate_uniform,cfd_uniform,plate_zoned,cfd_zoned
+GPU maximum temperature,C,103.37,102.89,98.65,99.92
+HBM maximum temperature,C,80.21,81.02,88.26,85.17
+Pressure drop,Pa,1964,2464,3168,3692
+Coolant outlet temperature,C,,50.68,,50.76
+Maximum supply temperature,C,41.63,42.11,46.35,45.08
+Total cells,-,,834189,,815075
+Iterations to convergence,-,,201,,225
