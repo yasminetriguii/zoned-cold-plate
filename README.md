@@ -2,9 +2,9 @@
 
 A copper cold plate that sizes its channels separately over the GPU die and the memory stacks, designed and simulated in SOLIDWORKS 2025.
 
-![Assembly, first revision](04_assembly_isometric.jpg)
+![Assembly with the 4 mm flange](24_assembly_4mm_flange.jpg)
 
-**Status: in progress.** The thermal design is simulated. A structural check found that the original 1.5 mm mounting flange exceeds yield. The model has been revised to a 4 mm flange, and its stress result is pending.
+**Status: in progress.** The thermal design is simulated. The original 1.5 mm mounting flange exceeded yield and was revised to 4 mm, which passes the same load case. The flow simulations have still to be repeated with the revised cover.
 
 ## Problem statement
 
@@ -22,6 +22,23 @@ An accelerator package places a high-power GPU die beside lower-power memory sta
 Zoning gains 3.0 K of supply temperature for 50% more pressure drop at equal flow. The fast plate model predicted 4.7 K, and the simulated value is reported as the result. These runs used the original cover with the 1.5 mm flange. All results are computational; no prototype has been built or tested.
 
 ![Comparison of the plate model and Flow Simulation](cfd_vs_plate.png)
+
+## Structural check of the mounting flange
+
+| Flange thickness | Peak von Mises stress | Corner displacement | Safety factor against 258.6 MPa |
+|---|---|---|---|
+| 1.5 mm, original | 303.2 MPa | 0.082 mm | 0.85 |
+| 4 mm, revised | 61.9 MPa | 0.0072 mm | 4.2 |
+
+Both cases use 104.7 N per screw, equivalent to 40 psi over the die area. The yield value is the SOLIDWORKS library figure for copper; annealed copper is weaker, so the margin after brazing is smaller than the table suggests.
+
+![Stress in the 4 mm flange](23_fea_stress_flange_4mm.jpg)
+
+## Assembly
+
+![Exploded view](25_exploded_view.jpg)
+
+The [assembly drawing](26_assembly_drawing_bom.jpg) has the standard views, overall dimensions and parts list.
 
 ## Methodology
 
