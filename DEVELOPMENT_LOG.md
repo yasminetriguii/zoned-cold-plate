@@ -21,7 +21,13 @@ Some equations failed because they drove dimensions that were already driven. A 
 The first mesh was rejected because cell size jumped from 0.1 to 2 mm, so the cells were graded. Both runs converged. The gain from zoning came out at 3.0 K against the 4.7 K predicted. Velocity plots show slow recirculation in both plenums, which the plate model ignores.
 
 ## 7. Structural check of the mounting flange
-A hand estimate gave about 98 MPa in the 1.5 mm mounting flange. The stress model gave a 303 MPa peak at the block corners, above the 258.6 MPa yield of the library copper. A 4 mm flange is the proposed revision, with an estimated peak of about 43 MPa; its simulated result is pending.
+A hand estimate gave about 98 MPa in the 1.5 mm mounting flange. The stress model gave a 303 MPa peak at the block corners, above the 258.6 MPa yield of the library copper. A 4 mm flange was proposed, with an estimated peak of about 43 MPa.
+
+## 8. Flange revision
+A 2.5 mm flange was added to the cover, giving 4 mm in total with the base, and the screws were lengthened to suit. The peak stress fell to 61.9 MPa and the corner displacement to 0.0072 mm. The peak is higher than the 43 MPa estimate because the stress at the tight root fillet does not fall with thickness squared.
+
+## 9. Rebuild and checks
+The parts and assembly were rebuilt from the macro. The part template on the second server was Z-up instead of Y-up, which broke one edge selection and turned the port stubs 90 degrees away from their bores. The stub error was found because the cover volume was 804 mm³ above the hand calculation. After correction the volume is 22,328.9 mm³ against 22,329 mm³ by hand, and all 16 components are fully defined.
 
 ## Open items
-Flange revision in the assembly, cover under internal pressure, mesh, tolerance and sensitivity studies, drawings, exploded views and bill of materials.
+Repeat the flow simulations with the revised cover, then cover strength under internal pressure, mesh, tolerance and sensitivity studies, and detailed part drawings.
